@@ -3,35 +3,68 @@ plugins {
 }
 
 base {
-    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-    compileJava.options.encoding = compileTestJava.options.encoding = javadoc.options.encoding = "UTF-8"
+    archivesName = project.maven_name
+    group = project.maven_group
+    version = project.maven_version
+}
 
-    archivesName = project.maven_name ?: rootProject.maven_name
-    group = project.maven_group ?: rootProject.maven_group
-    version = project.maven_version ?: rootProject.maven_version
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    // ViaProxy's API is published for Java 17; it is only used on ViaProxy, which runs on 17+ anyway
+    disableAutoTargetJvm()
+}
+
+// Compile for Java 8 so the jar also loads on old servers (Spigot 1.8, Forge 1.13, Velocity 1.1, ...)
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 8
+    options.compilerArgs += ["-Xlint:-options"]
+}
+
+sourceSets {
+    // Compile-time copies of the Forge/NeoForge @Mod annotations; not packaged
+    stubs
 }
 
 repositories {
     mavenCentral()
-    maven {
-        name = "viaversion"
-        url = "https://repo.viaversion.com/"
-    }
+    maven { url = "https://repo.papermc.io/repository/maven-public/" }
+    maven { url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/" }
+    maven { url = "https://oss.sonatype.org/content/repositories/snapshots/" }
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://repo.viaversion.com/" }
 }
 
 dependencies {
-    compileOnly "net.raphimc:ViaProxy:3.3.3"
+    // Oldest APIs supported: only things that exist in these and every later version are used
+    compileOnly "org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT"
+    // velocity-api 1.1.0 points at an adventure snapshot that is no longer published, so add its deps by hand
+    compileOnly("com.velocitypowered:velocity-api:1.1.0") { transitive = false }
+    compileOnly "com.google.inject:guice:4.2.3"
+    compileOnly "org.slf4j:slf4j-api:1.7.30"
+    compileOnly "net.kyori:adventure-api:4.0.0"
+    annotationProcessor("com.velocitypowered:velocity-api:1.1.0") { transitive = false }
+    annotationProcessor "com.google.code.gson:gson:2.8.6"
+    annotationProcessor "com.google.guava:guava:25.1-jre"
+    compileOnly "net.fabricmc:fabric-loader:0.14.0"
+    // ViaProxy's own dependencies include snapshots that are gone; only its API and event library are needed
+    compileOnly("net.raphimc:ViaProxy:3.3.3") { transitive = false }
+    compileOnly "net.lenni0451:LambdaEvents:2.4.2"
+    compileOnly "org.apache.logging.log4j:log4j-api:2.8.1"
+    compileOnly sourceSets.stubs.output
 }
 
 processResources {
-    //Config file: "version: ${version}"
-    inputs.properties(
-            "version": project.maven_version
-    )
+    inputs.property("version", project.version)
+    filesMatching(["plugin.yml", "viaproxy.yml", "fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml"]) {
+        expand("version": project.version)
+    }
+}
 
-    filesMatching("viaproxy.yml") {
-        expand(
-                "version": project.maven_version
-        )
+jar {
+    from("LICENSE")
+    manifest {
+        // Tells Paper 1.20.5+ the jar needs no remapping
+        attributes("paperweight-mappings-namespace": "mojang")
     }
 }

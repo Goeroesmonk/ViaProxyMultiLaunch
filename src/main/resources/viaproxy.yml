@@ -1,5 +1,5 @@
 name: "MultiLaunch"
 version: "${version}"
 author: "Lenni0451"
-main: "net.lenni0451.multilaunch.Main"
+main: "net.lenni0451.multilaunch.viaproxy.ViaProxyMultiLaunch"
 min-version: "3.3.3"

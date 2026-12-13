@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "multilaunch",
+  "version": "${version}",
+  "name": "MultiLaunch",
+  "description": "Launch another server jar alongside this server",
+  "authors": ["Lenni0451"],
+  "contact": {
+    "sources": "https://github.com/ViaVersionAddons/ViaProxyMultiLaunch"
+  },
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "server": ["net.lenni0451.multilaunch.fabric.FabricMultiLaunch"]
+  },
+  "depends": {
+    "fabricloader": ">=0.4.0"
+  }
+}

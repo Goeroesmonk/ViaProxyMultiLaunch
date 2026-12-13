@@ -1,0 +1,8 @@
+name: MultiLaunch
+version: "${version}"
+main: net.lenni0451.multilaunch.paper.PaperMultiLaunch
+# Ignored by servers older than 1.13; stops 1.13+ from treating the plugin as legacy
+api-version: "1.13"
+author: Lenni0451
+description: Launch another server jar alongside this server
+website: https://github.com/ViaVersionAddons/ViaProxyMultiLaunch

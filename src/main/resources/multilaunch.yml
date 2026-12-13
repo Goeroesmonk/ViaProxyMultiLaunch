@@ -1,0 +1,36 @@
+#Configuration for MultiLaunch (Paper/Velocity).
+#Used to launch a second server jar alongside this server.
+#
+#Original ViaProxy plugin by Lenni0451
+#Source: https://github.com/ViaVersionAddons/ViaProxyMultiLaunch
+
+#The path to the server jar to launch, relative to this server's root folder
+#Make sure the server is in another folder than this server to avoid file conflicts!
+ServerJar: other/server.jar
+
+#The JVM arguments to use when launching the server
+JvmArguments:
+- -DIReallyKnowWhatIAmDoingISwear
+
+#The arguments to use when launching the server
+ServerArguments:
+- nogui
+
+#If the console input should be forwarded to the launched server
+#If the launched server is not running, the input will be handled by this server
+ForwardConsole: true
+
+#Console lines starting with this prefix are run on this server instead of being forwarded
+#Example: "!plugins" runs "plugins" here. Leave empty to forward everything
+LocalCommandPrefix: "!"
+
+#The time in seconds to wait for the launched server to shutdown before forcing it
+#A force shutdown may cause data loss!
+ShutdownTimeout: 60
+
+#The command to send to the launched server when stopping it
+StopCommand: stop
+
+#If this server should be stopped when the launched server stops
+#(On ViaProxy the old name StopViaProxyOnServerStop also works)
+StopOnServerStop: true

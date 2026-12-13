@@ -1,0 +1,11 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="multilaunch"
+version="${version}"
+displayName="MultiLaunch"
+authors="Lenni0451"
+description='''Launch another server jar alongside this server'''
+displayTest="IGNORE_ALL_VERSION"
